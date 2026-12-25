@@ -151,5 +151,5 @@ footer svg{width:124px;height:50px;fill:var(--lime)}
 p,dt,li{text-wrap:pretty}
 .win-reel{background:#000}.win-reel .win-bar{background:var(--white)}
 .board-star{right:52%;top:45%}
-@media (min-width:900px) and (max-width:1240px){.board-star,.board-hint{display:none}.win-price{bottom:5%;left:-3%;width:220px}}
+@media (min-width:900px) and (max-width:1240px){.board-star,.board-hint{display:none}.win-price{bottom:5%;left:4%;width:220px}}
 @media (max-width:899px){.board-star{right:auto;top:10%}.board{height:720px}}
