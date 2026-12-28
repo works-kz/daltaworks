@@ -43,6 +43,10 @@ new IntersectionObserver(function(es){if(!es[0].isIntersecting)v.pause();else if
 var bars=document.querySelector('.bars');
 new IntersectionObserver(function(es,o){if(es[0].isIntersecting){bars.classList.add('on');o.disconnect()}},{threshold:.6}).observe(bars);
 
+// service illustrations play only while their panel is on screen
+if(!still){var live=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('live',e.isIntersecting)})});
+  document.querySelectorAll('.panel').forEach(function(p){live.observe(p)})}
+
 // canvases draw only while on screen
 function scene(id,draw){
   var c=document.getElementById(id),g=c.getContext('2d'),on=false,raf;

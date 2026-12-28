@@ -113,6 +113,75 @@ dd{margin:0;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums
 .pad{position:absolute;right:0;bottom:2%;width:82%;transform:rotate(7deg)}
 .bits{position:absolute;right:3%;top:7%;width:17%}
 
+.b3{display:none}
+.track{position:relative;height:4px;margin:34px 4% 0 0;background:#3a3b3b;transform:rotate(3deg)}
+.track::before{content:"";position:absolute;inset:0;background:var(--lime);transform-origin:0 50%;transform:scaleX(.42)}
+.track i{position:absolute;inset:0;transform:translateX(42%)}
+.track i::before{content:"";position:absolute;left:-8px;top:-6px;width:16px;height:16px;border-radius:50%;background:var(--lime)}
+.s2 svg{fill:#000!important;width:34%!important;right:33%!important;top:36%!important}
+.s2 b,.s3 b{position:absolute;left:7%;top:8%}
+.s3{color:var(--white)}
+.s3 ul{position:absolute;left:7%;right:12%;bottom:13%;display:grid;gap:clamp(12px,1.8vw,26px)}
+.s3 li{height:clamp(12px,1.5vw,22px);border-radius:12px;background:var(--white)}
+.s3 li:nth-child(2){width:78%;background:var(--lime)}.s3 li:nth-child(3){width:56%}
+.art-test p{position:relative}
+.art-test p::after{content:"";box-sizing:border-box;position:absolute;right:30px;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:3px solid #6b6c6c}
+.art-test p svg{position:relative;z-index:1}
+
+/* service animations, on while .live */
+.live .art-site .cur{animation:cur-site 5s ease-in-out infinite}
+@keyframes cur-site{0%,8%{transform:translate(290%,70%)}34%,40%{transform:none}43%{transform:scale(.8)}47%,72%{transform:none}100%{transform:translate(290%,70%)}}
+.live .screen span{animation:tap 5s infinite}
+@keyframes tap{0%,41%{transform:none;background:var(--lime)}44%{transform:scale(.92);background:#fff}50%,66%{transform:none;background:#fff}72%,100%{background:var(--lime)}}
+
+.live .phone span svg{animation:turn 7s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes turn{0%,8%{transform:none}14%,40%{transform:rotate(90deg)}47%,92%{transform:rotate(180deg)}100%{transform:rotate(180deg)}}
+.live .b1{animation:msg1 7s cubic-bezier(.2,.9,.3,1.2) infinite;transform-origin:0 100%}
+.live .b2{animation:msg2 7s cubic-bezier(.2,.9,.3,1.2) infinite;transform-origin:100% 100%}
+@keyframes msg1{0%,6%{opacity:0;transform:translateY(30px) rotate(-2deg) scale(.7)}12%,92%{opacity:1;transform:rotate(-2deg)}97%,100%{opacity:0;transform:translateY(-24px) rotate(-2deg)}}
+@keyframes msg2{0%,41%{opacity:0;transform:translateY(16px) rotate(1.5deg) scale(.7)}47%,92%{opacity:1;transform:rotate(1.5deg)}97%,100%{opacity:0;transform:translateY(-24px) rotate(1.5deg)}}
+.live .art-app .b3{display:flex;gap:8px;width:auto;right:0;top:66%;background:var(--lime);transform-origin:100% 100%;animation:msg3 7s infinite}
+.b3 i{width:11px;height:11px;border-radius:50%;background:#000;animation:dot .9s ease-in-out infinite}
+.b3 i:nth-child(2){animation-delay:.15s}.b3 i:nth-child(3){animation-delay:.3s}
+@keyframes msg3{0%,20%{opacity:0;transform:scale(.7)}23%,40%{opacity:1;transform:none}42%,100%{opacity:0;transform:none}}
+@keyframes dot{0%,60%,100%{transform:none}30%{transform:translateY(-7px)}}
+
+.live .film{animation:reel 1.1s linear infinite}
+@keyframes reel{to{background-position:44px 11px,44px calc(100% - 11px),0 0}}
+.live .track::before{animation:fill 9s linear infinite}.live .track i{animation:seek 9s linear infinite}
+@keyframes fill{from{transform:scaleX(0)}to{transform:none}}
+@keyframes seek{from{transform:none}to{transform:translateX(100%)}}
+
+.live .sl{animation:deal 9s cubic-bezier(.5,0,.2,1) infinite}
+.live .s2{animation-delay:-6s}.live .s3{animation-delay:-3s}
+@keyframes deal{0%,28%{transform:rotate(-7deg);z-index:3}33%{transform:translate(56%,-16%) rotate(14deg);z-index:3}33.1%{transform:translate(56%,-16%) rotate(14deg);z-index:0}
+ 38%,62%{transform:rotate(8deg);z-index:0}68%,95%{transform:rotate(3deg);z-index:1}100%{transform:rotate(-7deg);z-index:3}}
+.live .bars i{animation:grow 9s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes grow{0%{transform:scaleY(.06)}9%,45%{transform:none}50%,100%{transform:scaleY(.06)}}
+.live .bars i:nth-child(2){animation-delay:.07s}.live .bars i:nth-child(3){animation-delay:.14s}.live .bars i:nth-child(4){animation-delay:.21s}.live .bars i:nth-child(5){animation-delay:.28s}.live .bars i:nth-child(6){animation-delay:.35s}.live .bars i:nth-child(7){animation-delay:.42s}
+
+.live .art-test .cur{bottom:auto;animation:cur-test 7s ease-in-out infinite}
+@keyframes cur-test{0%{top:104%;transform:none}12%{top:18%;transform:none}15%{top:18%;transform:scale(.8)}18%{top:18%;transform:none}
+ 30%{top:52%;transform:none}33%{top:52%;transform:scale(.8)}36%{top:52%;transform:none}48%{top:86%;transform:none}51%{top:86%;transform:scale(.8)}54%,88%{top:86%;transform:none}100%{top:104%;transform:none}}
+.live .art-test p svg{animation:ok1 7s infinite}
+.live .art-test p:nth-child(2) svg{animation-name:ok2}.live .art-test p:nth-child(3) svg{animation-name:ok3}
+@keyframes ok1{0%,14.5%{transform:scale(0)}18%{transform:scale(1.22)}21%,94%{transform:none}98%,100%{transform:scale(0)}}
+@keyframes ok2{0%,32.5%{transform:scale(0)}36%{transform:scale(1.22)}39%,94%{transform:none}98%,100%{transform:scale(0)}}
+@keyframes ok3{0%,50.5%{transform:scale(0)}54%{transform:scale(1.22)}57%,94%{transform:none}98%,100%{transform:scale(0)}}
+
+.pad path{transform-box:fill-box;transform-origin:center}
+.live .pad{animation:rock 3.2s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(7deg)}22%{transform:rotate(2deg) translateY(-2%)}50%{transform:rotate(10deg)}62%{transform:rotate(8deg) translateY(2%)}}
+.live .dpad{animation:tilt 3.2s ease-in-out infinite}
+@keyframes tilt{0%,8%,36%,100%{transform:none}14%,28%{transform:rotate(-7deg) scale(.94)}}
+.live .fire{animation:fire 3.2s ease-in-out infinite}
+@keyframes fire{0%,50%,74%,100%{transform:none}57%{transform:scale(.72) rotate(45deg)}66%{transform:scale(1.1) rotate(90deg)}75%{transform:rotate(90deg)}76%{transform:none}}
+.live .bits{animation:hop 3.2s steps(1) infinite}
+@keyframes hop{0%{transform:none}14%{transform:translate(-14%,0)}28%{transform:translate(-28%,0)}58%{transform:translate(-28%,-22%)}66%{transform:translate(-14%,-32%)}74%{transform:translate(0,-16%)}82%{transform:none}}
+.live .folio i{animation:tile 6.4s cubic-bezier(.2,.9,.3,1.2) infinite}
+.live .folio i:nth-child(2){animation-delay:.2s}.live .folio i:nth-child(3){animation-delay:.4s}
+@keyframes tile{0%,4%{transform:scale(0)}12%,88%{transform:none}94%,100%{transform:scale(0)}}
+
 /* packages */
 .packs{position:relative;background:var(--white);padding:clamp(88px,9vw,140px) var(--pad)}
 .packs-head{display:grid;grid-template-columns:1.5fr 1fr;gap:28px 60px;align-items:end;margin-bottom:clamp(36px,4.5vw,64px)}
