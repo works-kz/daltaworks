@@ -2,6 +2,12 @@
 var LIME='#D2F908', still=matchMedia('(prefers-reduced-motion:reduce)').matches, NS='http://www.w3.org/2000/svg';
 document.documentElement.classList.add('js');
 
+// the language switch keeps the reader at the same section
+document.querySelectorAll('.lang a').forEach(function(a){a.addEventListener('click',function(){
+  var at=[].filter.call(document.querySelectorAll('main>section[id]'),function(e){return e.getBoundingClientRect().top<innerHeight/2}).pop();
+  a.hash=at&&at.id!=='top'?at.id:'';
+})});
+
 // star rows
 document.querySelectorAll('.stars').forEach(function(row){
   var n=innerWidth<700?11:25;
@@ -27,7 +33,7 @@ document.querySelectorAll('.win').forEach(function(w){
 
 // reel
 var v=document.getElementById('reel'),play=document.getElementById('play'),snd=document.getElementById('sound'),held=still;
-function label(){play.textContent=v.paused?'Смотреть':'Пауза';snd.textContent=v.muted?'Включить звук':'Без звука'}
+function label(){play.textContent=play.dataset[v.paused?'off':'on'];snd.textContent=snd.dataset[v.muted?'off':'on']}
 function go(){var p=v.play();if(p)p.catch(function(){})}
 play.onclick=function(){if(v.paused){held=false;go()}else{held=true;v.pause()}};
 snd.onclick=function(){v.muted=!v.muted;if(!v.muted){held=false;go()}label()};

@@ -6,13 +6,16 @@
 <title>Dalta Works: сайты, приложения, AI-видео и презентации</title>
 <meta name="description" content="Студия Dalta Works из Казахстана. Создаём сайты, мобильные приложения, Telegram-ботов, AI-видео и презентации. От идеи до запуска, удалённо по всему миру.">
 <meta name="theme-color" content="#D2F908">
-<link rel="canonical" href="https://ashenov2022-sketch.github.io/daltaworks/">
+<link rel="canonical" href="https://works-kz.github.io/daltaworks/">
+<link rel="alternate" hreflang="ru" href="https://works-kz.github.io/daltaworks/">
+<link rel="alternate" hreflang="en" href="https://works-kz.github.io/daltaworks/en/">
+<link rel="alternate" hreflang="x-default" href="https://works-kz.github.io/daltaworks/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Dalta Works: от идеи до запуска">
 <meta property="og:description" content="Сайты, приложения, Telegram-боты, AI-видео и презентации.">
-<meta property="og:url" content="https://ashenov2022-sketch.github.io/daltaworks/">
-<meta property="og:image" content="https://ashenov2022-sketch.github.io/daltaworks/og.png">
+<meta property="og:url" content="https://works-kz.github.io/daltaworks/">
+<meta property="og:image" content="https://works-kz.github.io/daltaworks/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/display-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,10 +33,14 @@
 <header class="bar">
   <a class="bar-logo" href="#top" aria-label="Dalta Works, в начало"><svg><use href="#logo"/></svg></a>
   <nav aria-label="Разделы">
+    <a href="#about">О нас</a>
     <a href="#services">Услуги</a>
     <a href="#packages">Пакеты</a>
-    <a href="#about">О студии</a>
   </nav>
+  <div class="lang" role="group" aria-label="Язык">
+    <a href="./" lang="ru" hreflang="ru" aria-label="Русский" aria-current="true">RU</a>
+    <a href="en/" lang="en" hreflang="en" aria-label="English">EN</a>
+  </div>
   <a class="bar-cta" href="https://www.instagram.com/daltaworks/" target="_blank" rel="noopener">@daltaworks</a>
 </header>
 
@@ -50,12 +57,12 @@
   <div class="board" id="board">
     <p class="board-hint">Окна можно двигать</p>
     <figure class="win win-reel">
-      <div class="win-bar"><i></i><i></i><i></i><span>Ролик о студии</span></div>
+      <div class="win-bar"><i></i><i></i><i></i><span>Dalta Works</span></div>
       <div class="reel">
-        <video id="reel" src="reel.mp4" poster="reel.jpg" muted loop playsinline preload="metadata" aria-label="Ролик о студии Dalta Works: услуги студии за 30 секунд"></video>
+        <video id="reel" src="reel.mp4" poster="reel.jpg" muted loop playsinline preload="metadata" aria-label="Ролик Dalta Works: наши услуги за 30 секунд"></video>
         <div class="reel-ctl">
-          <button type="button" id="play">Смотреть</button>
-          <button type="button" id="sound">Включить звук</button>
+          <button type="button" id="play" data-off="Смотреть" data-on="Пауза">Смотреть</button>
+          <button type="button" id="sound" data-off="Включить звук" data-on="Без звука">Включить звук</button>
         </div>
       </div>
     </figure>
@@ -71,6 +78,23 @@
     <svg class="board-star" aria-hidden="true"><use href="#star"/></svg>
   </div>
   <div class="stars" aria-hidden="true"></div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-in">
+    <h2>О нас</h2>
+    <!-- ТЕКСТ О КОМПАНИИ: замените абзац ниже. Можно сколько угодно <p>, подзаголовки <h3> и списки <ul>. -->
+    <div class="about-text">
+      <p class="lead">Скоро здесь появится рассказ о нашей компании.</p>
+    </div>
+  </div>
+  <div class="kz">
+    <div>
+      <h3>Мы из Казахстана</h3>
+      <p>Работаем удалённо с клиентами по всему миру.</p>
+    </div>
+    <canvas id="globe" aria-hidden="true"></canvas>
+  </div>
 </section>
 
 <section class="services" id="services" aria-label="Услуги и цены">
@@ -199,14 +223,6 @@
       <p class="price">от 490 000 ₸</p>
     </article>
   </div>
-</section>
-
-<section class="about" id="about">
-  <div>
-    <h2>Мы из Казахстана</h2>
-    <p>Работаем удалённо с клиентами по всему миру.</p>
-  </div>
-  <canvas id="globe" aria-hidden="true"></canvas>
 </section>
 
 <section class="final" id="contact">
