@@ -105,6 +105,14 @@ dd{margin:0;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums
 .art-test p svg{width:52px;height:52px}
 .art-test .cur{right:4px;bottom:-22px}
 
+.art-game{aspect-ratio:1.12;max-width:580px}
+.folio{position:absolute;left:4%;top:3%;width:70%;height:62%;background:var(--white);border:2px solid #000;border-radius:20px;box-shadow:9px 9px 0 #000;transform:rotate(-6deg);padding:5% 6%;display:flex;flex-direction:column;gap:12%}
+.folio b{font-family:Display,Inter,sans-serif;font-weight:900;letter-spacing:-.035em;line-height:1;font-size:clamp(1.4rem,2.7vw,2.6rem)}
+.folio div{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;height:38%}
+.folio i{border-radius:10px;background:#000}.folio i:nth-child(2){background:var(--lime);border:2px solid #000}.folio i:nth-child(3){background:var(--coal)}
+.pad{position:absolute;right:0;bottom:2%;width:82%;transform:rotate(7deg)}
+.bits{position:absolute;right:3%;top:7%;width:17%}
+
 /* packages */
 .packs{position:relative;background:var(--white);padding:clamp(88px,9vw,140px) var(--pad)}
 .packs-head{display:grid;grid-template-columns:1.5fr 1fr;gap:28px 60px;align-items:end;margin-bottom:clamp(36px,4.5vw,64px)}
@@ -165,7 +173,7 @@ footer svg{width:124px;height:50px;fill:var(--lime)}
   .packs h2,.about h2{font-size:clamp(1.9rem,8.4vw,4.4rem)}.pack h3{font-size:clamp(1.7rem,8vw,3rem)}.price{font-size:clamp(1.6rem,7vw,2.6rem)}
   .screen b{font-size:7vw}
 }
-@media (max-width:560px){.pill .cur{width:46px;height:46px;right:0;bottom:-26px}.bar nav{display:none}.lang{margin-left:auto}dl div{font-size:.94em;gap:14px}.film{padding:34px 7px}.sl b{font-size:8vw}}
+@media (max-width:560px){.pill .cur{width:46px;height:46px;right:0;bottom:-26px}.bar nav{display:none}.lang{margin-left:auto}dl div{font-size:.94em;gap:14px}.film{padding:34px 7px}.sl b{font-size:8vw}.folio b{font-size:6.6vw}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stars svg{animation:none;transform:scale(calc(.15 + .85*var(--s)))}.bars i{transition:none}}
 p,dt,li{text-wrap:pretty}
 .win-reel{background:#000}.win-reel .win-bar{background:var(--white)}
