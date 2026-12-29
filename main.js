@@ -43,6 +43,20 @@ new IntersectionObserver(function(es){if(!es[0].isIntersecting)v.pause();else if
 var bars=document.querySelector('.bars');
 new IntersectionObserver(function(es,o){if(es[0].isIntersecting){bars.classList.add('on');o.disconnect()}},{threshold:.6}).observe(bars);
 
+// dollar prices: the page ships with a recent rate, then takes today's
+(function(){
+  var ru=document.documentElement.lang==='ru',path='v1/currencies/usd.min.json';
+  function show(d){
+    var r=d&&d.usd&&d.usd.kzt;if(!(r>200&&r<1500))throw 0; // ignore a broken answer
+    document.querySelectorAll('[data-kzt]').forEach(function(e){
+      e.textContent='$'+e.dataset.kzt.split(' ').map(function(k){var v=k/r,st=v<1000?5:10;return(Math.round(v/st)*st).toLocaleString('en-US').replace(',',ru?'\u00a0':',')}).join('–')});
+    var day=new Date(d.date+'T12:00:00');
+    if(!isNaN(day))document.getElementById('fx-date').textContent=day.toLocaleDateString(ru?'ru-RU':'en-US',ru?{day:'2-digit',month:'2-digit',year:'numeric'}:{day:'numeric',month:'long',year:'numeric'});
+  }
+  function get(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()}).then(show)}
+  get('https://latest.currency-api.pages.dev/'+path).catch(function(){return get('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/'+path)}).catch(function(){});
+})();
+
 // service illustrations play only while their panel is on screen
 if(!still){var live=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('live',e.isIntersecting)})});
   document.querySelectorAll('.panel').forEach(function(p){live.observe(p)})}
